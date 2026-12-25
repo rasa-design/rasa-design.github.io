@@ -1,0 +1,6 @@
+/* ときいとの色。形は共通の ../style.css を使い、色とロゴだけを変える */
+:root { --bg: #f6f1e6; --fg: #22332e; --sub: #4c625b; --line: #ddd5c3; --accent: #336b61; }
+@media (prefers-color-scheme: dark) { :root { --bg: #15201c; --fg: #e8efeb; --sub: #a3b5ae; --line: #2c3c36; --accent: #85bdb3; } }
+.logo { display: block; width: 168px; height: auto; }
+h2 { color: var(--accent); }
+a { color: var(--accent); }
