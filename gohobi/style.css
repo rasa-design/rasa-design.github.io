@@ -1,0 +1,6 @@
+/* ごHOBiの色。形は共通の ../style.css を使い、色とロゴだけを変える */
+:root { --bg: #fffaf0; --fg: #333436; --sub: #55565a; --line: #d5d5d8; --accent: #a04600; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1f1f21; --fg: #f2f2f4; --sub: #c2c2c7; --line: #5c5c61; --accent: #ffd95a; } }
+.logo { display: block; width: 168px; height: auto; }
+h2 { color: var(--accent); }
+a { color: var(--accent); }
