@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="ときいとの年表への招待">
+<meta property="og:description" content="リンクを開いて、家族の年表に参加してください。">
+<title>年表への招待 | ときいと</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.button { display: block; margin: 12px 0; padding: 14px 20px; border: 2px solid var(--accent); border-radius: 14px; background: var(--accent); color: var(--bg); font-weight: 700; text-align: center; text-decoration: none; }
+.button.second { background: transparent; color: var(--accent); }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<picture><source srcset="logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="logo.svg" alt="ときいと" width="168" height="41"></picture>
+<div id="invited" hidden>
+<h1>家族の年表に招待されています</h1>
+<p>アプリが入っていれば、下のボタンで参加できます。</p>
+<a class="button" id="open" href="#">ときいとで開く</a>
+<h2>まだアプリが入っていない方</h2>
+<p>先にアプリを入れてください。無料で参加できます。入れたあと、送られてきたリンクをもう一度開いてください。</p>
+<a class="button second" href="https://apps.apple.com/jp/app/id6852432944">App Store で入れる</a>
+<p class="sub">参加には、iPhone か iPad などで iCloud にサインインしている必要があります。招待のリンクで参加できるのは 1 人だけです。</p>
+</div>
+<div id="broken" hidden>
+<h1>招待を読み取れません</h1>
+<p>リンクが途中で切れているようです。送ってくれた方に、もう一度送ってもらってください。</p>
+</div>
+<noscript><p>このページを開くには、ブラウザの設定で JavaScript を使えるようにしてください。</p></noscript>
+<nav><a href="support.html">サポート</a><a href="privacy.html">プライバシーポリシー</a></nav>
+</main>
+<script>
+// 招待のリンクは # の後ろに入っている。この部分はサーバーに送られず、この端末の中だけで読む。
+(function () {
+  var link = null;
+  try {
+    var code = location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/");
+    var bytes = Uint8Array.from(atob(code), function (c) { return c.charCodeAt(0); });
+    var url = new URL(new TextDecoder().decode(bytes));
+    // iCloud の共有のリンクだけを開く（ほかのサイトへ飛ばすのに使われないように）
+    if (url.protocol === "https:" && url.host === "www.icloud.com" && url.pathname.indexOf("/share/") === 0) link = url.href;
+  } catch (e) { link = null; }
+  if (link) document.getElementById("open").href = link;
+  document.getElementById(link ? "invited" : "broken").hidden = false;
+})();
+</script>
+</body>
+</html>
